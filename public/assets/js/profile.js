@@ -8,6 +8,7 @@ import {
   updateProfileAvatar,
 } from "./shared/api.js";
 import { fallbackProfile } from "./shared/data.js";
+import { setImageSource } from "./shared/images.js";
 import { initPageChrome, renderCount } from "./shared/page.js";
 import { getAvailableCredits, setBaseCredits } from "./shared/credits.js";
 
@@ -36,12 +37,6 @@ const avatarFormCancel = document.querySelector("[data-avatar-form-cancel]");
 const avatarFormClear = document.querySelector("[data-avatar-form-clear]");
 const avatarOverlayButtons = document.querySelectorAll("[data-avatar-overlay]");
 
-if (avatarImage) {
-  avatarImage.addEventListener("error", () => {
-    avatarImage.hidden = true;
-  });
-}
-
 if (avatarForm) {
   avatarForm.hidden = true;
   avatarForm.style.display = "none";
@@ -59,8 +54,6 @@ const listingThumbnailClass =
   "relative flex h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100 ring-1 ring-inset ring-slate-200/80 transition group-hover:ring-[#CDB4DB]";
 const listingThumbnailImageClass =
   "h-full w-full object-cover transition duration-200 ease-out group-hover:scale-105";
-const listingThumbnailPlaceholderClass =
-  "flex h-full w-full items-center justify-center text-xs font-semibold uppercase tracking-[0.3em] text-slate-500";
 const listingBodyClass = "flex min-w-0 flex-1 flex-col gap-2";
 const listingTitleClass =
   "truncate text-base font-semibold leading-6 text-slate-900 transition-colors group-hover:text-[#3A2440]";
@@ -159,18 +152,13 @@ const renderAvatarDisplay = (avatar, profile) => {
     return;
   }
 
-  if (url) {
-    avatarImage.src = url;
-    avatarImage.alt =
-      altText ||
-      (profile?.name ? `Avatar for ${profile.name}` : "Profile avatar");
-    avatarImage.hidden = false;
-    return;
-  }
-
-  avatarImage.removeAttribute("src");
-  avatarImage.alt = "";
-  avatarImage.hidden = true;
+  setImageSource(
+    avatarImage,
+    url,
+    altText ||
+      (profile?.name ? `Avatar for ${profile.name}` : "Profile avatar"),
+  );
+  avatarImage.hidden = false;
 };
 
 const populateAvatarForm = (profile) => {
@@ -431,22 +419,14 @@ const createListingItem = (listing, { canEdit = false } = {}) => {
   const thumbnail = document.createElement("div");
   thumbnail.className = listingThumbnailClass;
 
-  if (media?.url) {
-    const image = document.createElement("img");
-    image.className = listingThumbnailImageClass;
-    image.src = media.url;
-    image.alt = media.alt || listing?.title || "Listing media";
-    thumbnail.append(image);
-  } else {
-    const placeholder = document.createElement("span");
-    placeholder.className = listingThumbnailPlaceholderClass;
-    const initial =
-      typeof listing?.title === "string" && listing.title.trim()
-        ? listing.title.trim().charAt(0).toUpperCase()
-        : "\u2022";
-    placeholder.textContent = initial;
-    thumbnail.append(placeholder);
-  }
+  const image = document.createElement("img");
+  image.className = listingThumbnailImageClass;
+  setImageSource(
+    image,
+    media?.url,
+    media?.alt || listing?.title || "Listing image",
+  );
+  thumbnail.append(image);
 
   link.append(thumbnail);
 

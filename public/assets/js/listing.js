@@ -2,6 +2,7 @@
 
 import { createBid, getListing, getStoredAuth } from "./shared/api.js";
 import { fallbackListings } from "./shared/data.js";
+import { setImageSource } from "./shared/images.js";
 import { formatDate, initPageChrome } from "./shared/page.js";
 import {
   applyBidReservation,
@@ -209,9 +210,11 @@ const syncModalImage = () => {
   }
 
   if (galleryModalImage) {
-    galleryModalImage.src = media.url;
-    galleryModalImage.alt =
-      media.alt || currentListing?.title || "Listing image preview";
+    setImageSource(
+      galleryModalImage,
+      media.url,
+      media.alt || currentListing?.title || "Listing image preview",
+    );
   }
 };
 
@@ -226,11 +229,10 @@ const updateMainImage = (index) => {
       : undefined;
 
   if (!media?.url) {
-    imageElement.hidden = true;
-    imageElement.removeAttribute("src");
-    imageElement.removeAttribute("alt");
+    imageElement.hidden = false;
+    setImageSource(imageElement, "", "No listing image available");
     if (galleryEmptyState) {
-      galleryEmptyState.hidden = false;
+      galleryEmptyState.hidden = true;
     }
     galleryState.currentIndex = -1;
     setGalleryButtonState(false);
@@ -240,9 +242,11 @@ const updateMainImage = (index) => {
   }
 
   imageElement.hidden = false;
-  imageElement.src = media.url;
-  imageElement.alt =
-    media.alt || currentListing?.title || "Listing image preview";
+  setImageSource(
+    imageElement,
+    media.url,
+    media.alt || currentListing?.title || "Listing image preview",
+  );
   if (galleryEmptyState) {
     galleryEmptyState.hidden = true;
   }
@@ -280,8 +284,11 @@ const renderGalleryThumbnails = () => {
 
     const thumbImage = document.createElement("img");
     thumbImage.className = "aspect-[4/3] h-full w-full object-cover";
-    thumbImage.src = media.url;
-    thumbImage.alt = media.alt || currentListing?.title || "Listing image";
+    setImageSource(
+      thumbImage,
+      media.url,
+      media.alt || currentListing?.title || "Listing image",
+    );
     button.setAttribute("aria-label", thumbImage.alt);
     button.append(thumbImage);
     button.addEventListener("click", () => {

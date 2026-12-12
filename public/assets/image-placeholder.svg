@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" rx="32" fill="#F2ECF4"/>
+  <circle cx="400" cy="250" r="112" fill="#E5D9EA"/>
+  <rect x="332" y="188" width="136" height="112" rx="16" stroke="#6E4B7A" stroke-width="12"/>
+  <circle cx="373" cy="226" r="12" fill="#6E4B7A"/>
+  <path d="m348 279 39-39 25 25 18-18 40 40" stroke="#6E4B7A" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+  <path d="M288 388h224" stroke="#CDB4DB" stroke-linecap="round" stroke-width="12"/>
+  <path d="M328 424h144" stroke="#CDB4DB" stroke-linecap="round" stroke-width="12"/>
+  <text x="400" y="500" fill="#3A2440" font-family="Arial, sans-serif" font-size="28" font-weight="600" text-anchor="middle">Image unavailable</text>
+</svg>

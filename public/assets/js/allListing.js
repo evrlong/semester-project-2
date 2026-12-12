@@ -2,6 +2,7 @@
 
 import { getListings, getStoredAuth, searchListings } from "./shared/api.js";
 import { fallbackListings } from "./shared/data.js";
+import { setImageSource } from "./shared/images.js";
 import { initPageChrome, renderCount } from "./shared/page.js";
 import { reconcileListingsCredits } from "./shared/credits.js";
 
@@ -305,17 +306,15 @@ const createListingCard = (listing) => {
   );
 
   const media = listing.media?.[0];
-  if (media?.url) {
-    const figure = document.createElement("figure");
-    figure.className = listingCardMediaClass;
+  const figure = document.createElement("figure");
+  figure.className = listingCardMediaClass;
 
-    const image = document.createElement("img");
-    image.src = media.url;
-    image.alt = media.alt || listing.title;
-    figure.append(image);
+  const image = document.createElement("img");
+  image.className = "h-full w-full object-cover";
+  setImageSource(image, media?.url, media?.alt || listing.title);
+  figure.append(image);
 
-    link.append(figure);
-  }
+  link.append(figure);
 
   const content = document.createElement("div");
   content.className = listingCardBodyClass;

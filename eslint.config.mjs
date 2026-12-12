@@ -10,7 +10,6 @@ export default [
     ],
   },
 
-  // Grunnregler for moderne JS
   {
     files: ["**/*.js"],
     languageOptions: {
